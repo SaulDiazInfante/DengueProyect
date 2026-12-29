@@ -1,144 +1,28 @@
-\documentclass[11pt]{imammb}
-\jno{dqnxxx}
-\usepackage[english]{babel}
-\usepackage[pagebackref=true]{hyperref}
-\usepackage{doi}
-\usepackage{amsmath, amsthm, bm, mathrsfs}
-\input{standard}
-\usepackage{bbold}
-\usepackage{booktabs}
-\usepackage{graphicx}
-\usepackage[utf8]{inputenc}
-\usepackage[T1]{fontenc}
-\usepackage{siunitx}
-\usepackage{xspace}
-\usepackage{color}
-\usepackage{proba}
-\usepackage{natbib}
-\usepackage[usenames,dvipsnames,svgnames,table]{xcolor}
-\usepackage{cleveref}
-\usepackage{paralist}
-\usepackage{placeins}
-\usepackage[textwidth=1in, textsize=tiny]{todonotes}
-\usepackage{bigints}
-\usepackage[title,titletoc,toc]{appendix}
-\usepackage{siunitx}
-\usepackage{acro}
-\input{setup}
-\bibliographystyle{abbrvnat}
-\setcitestyle{authoryear,open={(},close={)}}
-\newcommand{\tinytodo}[2][]
-{\todo[caption={#2}, size=\tiny, #1]{
-    \renewcommand{\baselinestretch}{0.5}\selectfont#2\par}
-}
-\renewcommand{\theequation}{\thesection.\arabic{equation}}
-\numberwithin{equation}{section}
-\def\citeasnoun{\cite}
-%
-\begin{document}
-    %
-    \title{
-        Modeling and $R_0$ estimation  of the 2010 Dengue Hemorrhagic Fever
-        Outbreak in Hermosillo Sonora.
-    }
-    \author{%
-        {\sc S. D\'{\i}az-Infante%
-            \footnote{
-                Corresponding author.
-                Present address: Departamento de Matem\'aticas,
-                Universidad de Sonora Blvd. Rosales y Luis Encinas S/N,
-                Col. Centro, Hermosillo, Sonora, C.P. 83000,
-                M\'exico. Email: saul.diazinfante@unison.mx
-                }
-        }\\[2pt]
-        CONACYT-Universidad de Sonora, \\[6pt]
-        Departamento de Matem\'aticas, \\[6pt]
-        Blvd. Rosales y Luis Encinas S/N, \\[6pt]
-        Col. Centro, Hermosillo, Sonora, C.P. 83000,
-        M\'exico\\
-        {\sc J. A. Montoya Laos
-            \footnote{Email: montoya@unison.mx}
-        }\\[2pt]
-        Universidad de Sonora,
-        Departamento de Matem\'aticas, \\[6pt]
-        Universidad de Sonora \\[6pt]
-        Blvd. Rosales y Luis Encinas S/N, \\[6pt]
-        Col. Centro, Hermosillo, Sonora, C.P. 83000,
-        M\'exico\\
-        %
-        { \sc and
-            \\
-             D. Olmos Liceaga
-            \footnote{Email: daniel.olmos@unison.mx}
-        }\\[2pt]
-        Universidad de Sonora,
-        Departamento de Matem\'aticas, \\[6pt]
-        Universidad de Sonora \\[6pt]
-        Blvd. Rosales y Luis Encinas S/N, \\[6pt]
-        Col. Centro, Hermosillo, Sonora, C.P. 83000,
-        M\'exico\\
-        % {\rm [\today]}\vspace*{6pt}
-    }
-%
-    \pagestyle{headings}
-    \markboth{S. D\'{\i}az-Infante, J. A. Montoya Laos and D. Olmos Liceaga }{\rm
-        Modeling and $\mathcal{R}_0$ estimation of the 2010 Dengue Hemorrhagic Fever
-        Outbreak in Hermosillo Sonora}
-    \maketitle
-    \begin{abstract}
-        {
-        % Background
-        Despite the arid wheater of Hermosillo Sonora, Secretaria de Salud
-        reports in 2010 the most severe Dengue Outbreak in this city. Prevalence of
-        confirmed Dengue cases reach ... and 1/6 develops blood leaking.
-        % Objective
-        % Methods
-        % Results
-            We model and estimate the basic reproductive number of Dengue  and
-        Dengue Hemorrhagic Fever outbreak of the 2010 from Hermosillo Sonora.
-        % Conclusions
-        Our results suggest that serotype DENV-2 of the Dengue virus and the cross
-        infection risk enhancement hypothesis, could explain the incidence of
-        Dengue Hemorrhagic Fever cases reported by Secretaria de Salud del Estado de
-        Sonora.}
-        {Differential Equations;
-        Dengue Hemorrhagic Fever;
-        Boot strap;}
-    \end{abstract}
-%
-%
-    \section{Introduction} \label{sec:Intro}
-        \input{introduction.tex}
-    \section{Material and methods}
-        \input{materials_and_methods.tex}
-        \subsection*{Model}
-            \input{model_introduction.tex}
-            \input{main_hypothesis.tex} % Daniel
-            \input{twoStrainsModel.tex}
-            \input{tableParameters.tex}
-        \subsection{Reproductive number estimation (Montoya)}
-            \input{data_analysis.tex} % Montoya
-            \input{estimation.tex}    % Montoya
-    \section{Results}
-        Results should be clear and concise.
-        \paragraph{Data analysis (Saúl-Montoya)}
-        \paragraph{Simulation Results (Saúl-Daniel)}
-            \begin{itemize}
-                \item 
-                    Simulate for different $N_{s-1}$ 
-                    to evaluate DHF risk.
-                \item
-                    Asses the next risk DHF outbreak 
-                with the initial conditions given by 
-                the 2010 simulation data.
-            \end{itemize}
-        \subsection{$R_0$ estimation (Montoya)}
-            \input{r_zero_estimation}
-    \section{Discussion}
-        \input{discussion}
-    %
-    \section{Conclusions}
-        \input{conclusions.tex}
-    %
+\documentclass[numbers,webpdf]{ima-authoring-template}%
+    \input{setup}
+    \begin{document}
+        \input{frontmatter}
+        \section{Introduction} \label{sec:Intro}
+            \input{introduction.tex}
+        \section{Material and methods}
+            \input{materials_and_methods.tex}
+            \subsection*{Model}
+                \input{model_introduction.tex}
+                \input{main_hypothesis.tex} 
+                \input{twoStrainsModel.tex}
+                \input{tableParameters.tex}
+            \subsection{Reproductive number estimation}
+                \input{data_analysis.tex} 
+                \input{estimation.tex}  
+        \section{$R_0$ estimation}
+            %\input{r_zero_estimation}
+        \section{An extension based on complex networks}
+            \input{complex_network}
+        \section{Results}
+            \include{results}
+        \section{Discussion}
+            \input{discussion}
+        \section{Conclusions}
+            \input{conclusions.tex}
     \bibliography{Epidemiology-TrabajoConDaniel}{}
 \end{document}

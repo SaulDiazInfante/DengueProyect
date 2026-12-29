@@ -1,22 +1,49 @@
 %!TEX root = ./main.tex
-\section*{Important Hypothesis (Daniel-Saúl)}
+\section*{Important Hypothesis }
     \paragraph{Permanent immunity}
-    Accordingly to \cite{WHO}, Dengue infection caused by a DEN-i serotype induces long-life immunity to reinfection for this strain. Also,  a recovered individual previously infected with DEN-i Dengue serotype, acquires partial immunity to a different serotype for about a period of two years \cite{Reich2013}. As our study focuses on a single year dynamics, we assume that a susceptible individual who has never get infected before, could obtain Dengue by any of serotypes DENV-1, or DENV-2, and then becoming recovered to any strain for the rest of the year. 
+        Accordingly to \cite{WHO}, Dengue infection caused by a DEN-i serotype induces long-life
+    immunity to reinfection for this strain. Also,  a recovered individual previously
+    infected with DEN-i Dengue serotype, acquires partial immunity to a different serotype
+    for about a period of two years \cite{Reich2013}. As our study focuses on a single year
+    dynamics, we assume that a susceptible individual who has never get infected before,
+    could obtain Dengue by any of serotypes DENV-1, or DENV-2, and then becoming recovered
+    to any strain for the rest of the year. 
     
     %
     \paragraph{ADE hypothesis}
-    The processes and factors that produce \ac{DHF} are still unclear. Different factors have
-    been observed to be responsible for DHF \cite{Martina2009}. However, one of the most predominant hypothesis claims that reinfection with a different serotype enhances the probability of developing plasma vascular permeability---the \ac{ADE} hypothesis \citep[see, e.g.][p. 295]{Halstead1992}, \cite{Guzman2013}. We consider in our formulation the ADE hypothesis, that 
-    is, only a fraction of the second reinfection with serotype \ac{DENV-2} develops vascular leaking. Additionally, a second consequence of the ADE hyphotesis, is that the susceptibility of acquiring dengue a second time, is increased \cite{Recker2009}. \\
+        The processes and factors that produce \ac{DHF} are still unclear. Different factors have
+    been observed to be responsible for DHF \cite{Martina2009}. However, one of the most 
+    predominant hypothesis claims that reinfection with a different serotype enhances the 
+    probability of developing plasma vascular permeability\textemdash the \ac{ADE} hypothesis 
+    \citep[see, e.g.][p. 295]{Halstead1992}, \cite{Guzman2013}. We consider in our formulation
+    the ADE hypothesis, that is, only a fraction of the second reinfection with serotype 
+    \ac{DENV-2} develops vascular leaking. Additionally, a second consequence of the ADE 
+    hyphotesis, is that the susceptibility of acquiring dengue a second time, is increased 
+    \cite{Recker2009}. 
     %But there also exist studies that report first infection DHF cases \cite{Debast1993}.
 %
     \paragraph{\ac{DENV-2} report circulation in Hermosillo}
-    According to \cite{Vazquez2011} and \cite{Reyes2017}, in year 2010 only DENV-1 was confirmed to be present in the state of Sonora. In contrast, even there is currently presence of DENV-2 in the state, due to limited serotyping of cases it is not clear when DENV-2 began circulating the state \cite{Reyes2017}. In order to argue that reinfection with DENV-2 might have been responsible for DHF, we follow previous studies, such as the work by \cite{Gomez2014} and \cite{Vazquez2011}. In \cite{Gomez2014}, the authors analyze the dengue situation in Mexico for the period 2000 to 2011, and argue that the increase of DHF in 2001 in Yucat\'an was linked to the introduction of the DENV-2 strain. 
-    On the other hand DENV-2 was reported to be present in Sinaloa and Baja California Sur in 2009 \cite{Vazquez2011}, which are neighbor states of Sonora. These studies support our hypothesis that DHF in 2010 in Hermosillo, was due to the introduction of DENV-2 into the state of Sonora. 
+        According to \cite{Vazquez2011} and \cite{Reyes2017}, in year 2010 only DENV-1 was
+    confirmed to be present in the state of Sonora. In contrast, even there is currently
+    presence of DENV-2 in the state, due to limited serotyping of cases it is not clear 
+    when DENV-2 began circulating the state \cite{Reyes2017}. In order to argue that
+    reinfection with DENV-2 might have been responsible for DHF, we follow previous
+    studies, such as the work by \cite{Gomez2014} and \cite{Vazquez2011}. 
+    In \cite{Gomez2014}, the authors analyze the dengue situation in Mexico for the
+    period 2000 to 2011, and argue that the increase of DHF in 2001 in Yucat\'an was
+    linked to the introduction of the DENV-2 strain. On the other hand DENV-2 was
+    reported to be present in Sinaloa and Baja California Sur in 2009 \cite{Vazquez2011},
+    which are neighbor states of Sonora. These studies support our hypothesis that DHF 
+    in 2010 in Hermosillo, was due to the introduction of DENV-2 into the state of Sonora. 
     
-    \paragraph{Asymptomatic and reported cases} In order to estimate the solution that best fit the 
-    evolution of the number of reported cases, we utilize a fraction $p$ of the individuals that our model identifies as DCF cases. Such fraction is based on two factors (i) The proportion of asymptomatic cases respect to the total infected individuals, which ranges from the $75\%$ to the $80\%$ (\cite{Bosch2018}, \cite{Reiter2010}) and (ii) from the symptomatic cases, only a fraction of them
-     go to the hospital, and the test for DEN-V is taken. 
+    \paragraph{Asymptomatic and reported cases} 
+        In order to estimate the solution that best fit the 
+    evolution of the number of reported cases, we utilize a fraction $p$ of the
+    individuals that our model identifies as DCF cases. Such fraction is based on 
+    two factors (i) The proportion of asymptomatic cases respect to the total infected
+    individuals, which ranges from the $75\%$ to the $80\%$ \citep{Bosch2018, Reiter2010}) 
+    and (ii) from the symptomatic cases, only a fraction of them
+    go to the hospital, and the test for DEN-V is taken. 
     
 %    On the other hand, reported cases represent only a fraction of the infected individuals obtained by the model. Then, our data is compared to a fraction of individuals that belong to the first and second time infected classes.
 %    We assume that the $X\%$ (pending) of the \ac{DCF} are asymptomatic, whereas for 
@@ -185,7 +212,7 @@ In this model
         \\
         \frac{dR_{S_{-1}}}{dt} &= 
             \alpha_c Y_{-1} ^{[c]}
-            + \alpha_h Y_{-1} ^ {[h]} - \mu_H R
+            + \alpha_h Y_{-1} ^ {[h]} - \mu_H R_{S_{-1}}
     \end{aligned}
 \end{equation}
     Here, we take $N_H=N_S+N_{S_{-1}}$ as the total number of individuals.
@@ -229,6 +256,18 @@ In this model
                     I_1 + I_2 + Y_{-1} ^{[c]}
                 \right)
             + \alpha_h Y_{-1} ^ {[h]} - \mu_H R
+        \\
+        \\
+        \frac{d CI^{[c]}}{dt} &=
+            (1 - \theta) \sigma B_{M_2}S_{-1} 
+                        + (B_{M_1} + B_{M_2}) S,
+        \\    
+            & \qquad CI^{[h]} (0) = I_1(0) + I_2(0) + Y_{-1}^{[c]}(0)
+        \\
+        \frac{d CI^{[H]}}{dt} &=
+            \theta \sigma B_{M_2}S_{-1}, 
+        \\
+            & \qquad CI^{[H]} (0) = Y_{-1}^{[h]}(0)
     \end{aligned}
 \end{equation}
 
@@ -255,7 +294,7 @@ $$
     \right).
 $$
 \todo{get a relation for the initial grow phase parameter}
-Using the next generation operator method 
+Using the next-generation operator method 
 reported as in \cite{Feng1997a}, we obtain
 the basic reproductive number
 %\begin{equation}
@@ -309,7 +348,7 @@ the basic reproductive number
 
         In this equation, $R_{0c}$ and $R_{0h}$, are the basic reproductive numbers 
     for classical and hemorrhagic dengue cases, respectively. From here, $R_0$ 
-    provides a measure of how DF and DHF infected people influence the presence of 
+    provides a measure of how DF and DHF-infected people influence the presence of 
     new dengue cases (Either DF or DHF). $R_{0h}$ measures the new hemorrhagic 
     cases that arise from one hemorrhagic infected individual in a population of 
     $N_{S_{-1}}$ susceptible to strain 2 individuals, meanwhile $R_{oc}$ provides a 

@@ -1,0 +1,52 @@
+    \title{
+        Modeling and $R_0$ estimation  of the 2010 Dengue Hemorrhagic Fever
+        Outbreak in Hermosillo Sonora.
+    }
+    \author{%
+        {\sc S. D\'{\i}az-Infante%
+            \footnote{
+                Corresponding author.
+                Present address: Departamento de Matem\'aticas,
+                Universidad de Sonora Blvd. Rosales y Luis Encinas S/N,
+                Col. Centro, Hermosillo, Sonora, C.P. 83000,
+                M\'exico. Email: saul.diazinfante@unison.mx
+                }
+        }\\[2pt]
+        SECIHTI-Universidad de Sonora, \\[6pt]
+        Departamento de Matem\'aticas, \\[6pt]
+        Blvd. Rosales y Luis Encinas S/N, \\[6pt]
+        Col. Centro, Hermosillo, Sonora, C.P. 83000,
+        M\'exico
+        { \sc and
+             \\  
+             \footnote{Email: mail.to@u}
+         }\\[2pt]
+
+        % {\rm [\today]}\vspace*{6pt}
+    }
+%
+    \pagestyle{headings}
+    \markboth{S. D\'{\i}az-Infante}{\rm
+        Modeling and $\mathcal{R}_0$ estimation of the 2010 Dengue Hemorrhagic Fever
+        Outbreak in Hermosillo Sonora}
+    \maketitle
+    \begin{abstract}
+        {
+        % Background
+        Despite the arid wheater of Hermosillo Sonora, Secretaria de Salud
+        reports in 2010 the most severe Dengue Outbreak in this city. Prevalence of
+        confirmed Dengue cases reach ... and 1/6 develops blood leaking.
+        % Objective
+        % Methods
+        % Results
+            We model and estimate the basic reproductive number of Dengue  and
+        Dengue Hemorrhagic Fever outbreak of the 2010 from Hermosillo Sonora.
+        % Conclusions
+        Our results suggest that serotype DENV-2 of the Dengue virus and the cross
+        infection risk enhancement hypothesis, could explain the incidence of
+        Dengue Hemorrhagic Fever cases reported by Secretaria de Salud del Estado de
+        Sonora.}
+        {Differential Equations;
+        Dengue Hemorrhagic Fever;
+        Boot strap;}
+    \end{abstract}

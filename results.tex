@@ -1,0 +1,31 @@
+        Results should be clear and concise.
+        \paragraph{Data analysis}
+        Observation model for incidence.
+        \begin{equation}
+            \label{eqn:obsrervation_model}
+            \begin{aligned}
+                \lambda_{t_i}^{[C]} &= 
+                    \int_{t_{i}}^{t_{i+1}} 
+                        (1 - \theta) \sigma B_{M_2}S_{-1} 
+                        + (B_{M_1} + B_{M_2}) S 
+                    ds
+                \\
+                \lambda_{t_i}^{[H]} &= 
+                    \int_{t_{i}}^{t_{i+1}} 
+                    \theta \sigma B_{M_2}S_{-1} 
+                    ds
+            \end{aligned}
+        \end{equation}
+        \Cref{eqn:obsrervation_model} corresponds to the mean of independent Poisson observation model for
+        respectivelly classic and hemorragic dengue incidence. We also define this incidence in model
+        \eqref{eqn:model_two_strains2}. There other alternatives.
+        \paragraph{Simulation Results}
+            \begin{itemize}
+                \item 
+                    Simulate for different $N_{s-1}$ 
+                    to evaluate DHF risk.
+                \item
+                    Asses the next risk DHF outbreak 
+                with the initial conditions given by 
+                the 2010 simulation data.
+            \end{itemize}
