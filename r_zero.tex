@@ -1,0 +1,23 @@
+%!TEX root = main.tex
+\subsection{Reproduction numbers}\label{sec:rzero}
+At the disease-free state $S=(1-f)N_H$ and $S_{-1}=fN_H$, the linearised infection equations of the two
+serotypes decouple. The next-generation matrix \citep{Diekmann1990, vandenDriessche2002} is then block
+diagonal, with one block per serotype. For constant temperature and a mosquito population $N_M$,
+\begin{equation}\label{eqn:rzero}
+    \mathcal{R}_i^2 = \frac{N_M}{N_H}\,\frac{b^2\beta_H\beta_M}{\alpha\mu_M}
+        \left(\frac{3\nu}{3\nu+\mu_M}\right)^{3} h_i,
+    \qquad h_1 = 1-f,\qquad h_2 = 1-f+\sigma f,
+\end{equation}
+and $\mathcal{R}_0=\max\{\mathcal{R}_1,\mathcal{R}_2\}$. If $\sigma f>0$, then $\mathcal{R}_0=\mathcal{R}_2$. The third factor is the
+probability of surviving the extrinsic incubation period. With this convention, $\mathcal{R}_i^2$ counts new human
+infections per human infection. The class $R_H$ is not infectious, so $\alpha_h$ does not appear.
+
+Since the \ac{DHF} and \ac{DCF} classes transmit the same virus, $\mathcal{R}_2^2$ can be written as a sum of a classic
+part, $\mathcal{R}_{0c}^2$ with factor $1-f+(1-\theta)\sigma f$, and a hemorrhagic part, $\mathcal{R}_{0h}^2$ with factor
+$\theta\sigma f$. These are contributions to the reproduction number of one serotype and not thresholds: $\mathcal{R}_{0h}<1$
+does not mean that \ac{DHF} cannot persist, because infections that cause \ac{DCF} also lead to
+\ac{DHF} cases.
+
+With temperature forcing we report \eqref{eqn:rzero} evaluated at the traits of each day and at the
+mosquito population that results from past temperature. This is an instantaneous index of transmission,
+not the threshold of the non-autonomous system.

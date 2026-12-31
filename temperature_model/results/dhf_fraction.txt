@@ -1,0 +1,6 @@
+repo  weeks 35-50: DHF share 0.143  chi2 19.8  df 15  p 0.178
+repo  weeks 36-47: DHF share 0.141  chi2 17.1  df 11  p 0.105
+repo  weeks 35-42: DHF share 0.143  chi2 14.0  df 7  p 0.0521
+r     weeks 35-50: DHF share 0.160  chi2 13.4  df 15  p 0.571
+r     weeks 36-47: DHF share 0.162  chi2 9.7  df 11  p 0.559
+r     weeks 35-42: DHF share 0.169  chi2 6.7  df 7  p 0.459

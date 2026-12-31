@@ -1,0 +1,41 @@
+%!TEX root = main.tex
+\subsection{Temperature forcing}\label{sec:forcing}
+The vector traits follow published thermal responses of \emph{Ae. aegypti} \citep{Caldwell2021, Mordecai2017}
+(\cref{tbl:traits}), which are either Bri\`ere, $cT(T-T_0)\sqrt{T_m-T}$, or quadratic, $c(T-T_0)(T-T_m)$, and zero
+outside $(T_0,T_m)$. We evaluate every trait hourly and average it over the day, because the mean of a
+nonlinear response is not the response at the mean temperature. We impose a minimum adult lifespan of
+\num{3} days, since the fitted curve reaches zero at \SI{37.7}{\celsius}.
+\begin{table}[htb]
+    \caption{Thermal responses of \emph{Ae. aegypti} \citep[Table 3]{Caldwell2021}; rates per day.
+    B: Bri\`ere; Q: quadratic.}\label{tbl:traits}
+    \centering
+    \begin{tabular}{llcccc}
+        \toprule
+        Trait & Symbol & Form & $c$ & $T_0$ & $T_m$\\
+        \midrule
+        Biting rate & $b$ & B & \num{2.02e-4} & 13.35 & 40.08\\
+        Mosquito-to-human transmission & $\beta_H$ & B & \num{8.49e-4} & 17.05 & 35.83\\
+        Human-to-mosquito transmission & $\beta_M$ & B & \num{4.91e-4} & 12.22 & 37.46\\
+        Adult lifespan & $1/\mu_M$ & Q & \num{-1.48e-1} & 9.16 & 37.73\\
+        Extrinsic incubation rate & $\nu$ & B & \num{6.56e-5} & 10.68 & 45.90\\
+        Eggs per female and day & $e$ & B & \num{8.56e-3} & 14.58 & 34.61\\
+        Egg-to-adult survival & $s$ & Q & \num{-5.99e-3} & 13.56 & 38.29\\
+        Development rate & $d$ & B & \num{7.86e-5} & 11.36 & 39.17\\
+        \bottomrule
+    \end{tabular}
+\end{table}
+\openq{Check \cref{tbl:traits} against the published article: the coefficients were read from search extracts, and
+the exponent of the development rate is misprinted there.}
+
+We compare six forms of forcing, with mosquito recruitment $\Lambda_M = m N_H\,\mu_M(\SI{27}{\celsius})\,g(t)$:
+\begin{itemize}
+    \item \textit{None.} All traits at \SI{27}{\celsius}, $g=1$. The epidemic can only decline by depletion.
+    \item \textit{Thermal traits.} $b,\beta_H,\beta_M,\mu_M,\nu$ at the outdoor temperature, $g=1$. No extra parameters.
+    \item \textit{Traits and recruitment.} Also $g\propto e\,s\,d$, averaged over the previous 14 days. No extra parameters.
+    \item \textit{Damped temperature.} Traits at $26+\omega(T-26)$ \si{\celsius}, with $\omega\in(0,1)$ estimated. It represents
+        indoor resting.
+    \item \textit{Bell curve.} Traits constant, with $\beta_H$ multiplied by $\exp\{-(\bar T-T_{\mathrm{opt}})^2/2s_T^2\}$,
+        where $\bar T$ is the daily mean and $T_{\mathrm{opt}}$ and $s_T$ are estimated.
+    \item \textit{Free $\beta(t)$.} Traits constant, with $\log\beta_H$ a random walk over seven knots. It uses no
+        temperature, and shows the transmission that the data ask for.
+\end{itemize}

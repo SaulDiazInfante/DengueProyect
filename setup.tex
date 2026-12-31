@@ -12,6 +12,7 @@
 \usepackage{proba}
 \usepackage{natbib}
 \usepackage[usenames,dvipsnames,svgnames,table]{xcolor}
+\usepackage{enumerate}
 \usepackage{cleveref}
 \usepackage{paralist}
 \usepackage{placeins}
@@ -20,6 +21,7 @@
 \usepackage[title,titletoc,toc]{appendix}
 \usepackage{siunitx}
 \usepackage{acro}
+
 
 \PassOptionsToPackage{pagebackref=true}{hyperref}
 
@@ -78,3 +80,9 @@
 \renewcommand{\theequation}{\thesection.\arabic{equation}}
 \numberwithin{equation}{section}
 \def\citeasnoun{\cite}
+% Questions the authors still have to answer; remove before submission.
+\newcommand{\openq}[1]{\todo[inline, size=\small]{\textbf{Open question.} #1}}
+\newtheorem{proposition}{Proposition}
+\theoremstyle{definition}
+\newtheorem{assumption}{Assumption}
+

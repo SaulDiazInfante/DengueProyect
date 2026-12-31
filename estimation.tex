@@ -1,0 +1,20 @@
+%!TEX root = main.tex
+\subsection{Inference and model comparison}\label{sec:inference}
+Weekly counts are modelled as independent negative binomial variables with means \eqref{eqn:incidence} and a
+common dispersion $k$, so that the variance is $\lambda+\lambda^2/k$. We solve the equations with a fourth-order
+Runge--Kutta scheme (step \num{0.25} days) and sample the posterior with adaptive Metropolis steps and parallel
+tempering, using four chains with dispersed starts. We require a split $\hat R\leq1.01$ and an effective
+sample size of at least 400, and flag the fits that miss either.
+
+The attack rate and the reported fraction are linked: with $C$ reported cases, the attack rate is about
+$C/(pN_H)$. We therefore consider two settings. In the first, $p$ has the vague prior of
+\cref{tbl:parameter_description}. In the second, $p$ is fixed at \SI{3}{\percent} (standard deviation of $\log p$:
+\num{0.02}), so the size of the epidemic is set by the reported cases. This value is illustrative and not an
+estimate for Hermosillo.
+
+We compare models with the widely applicable information criterion (WAIC) and the standard error of its
+pairwise differences \citep{Vehtari2017}. We also refit every model to weeks 27--43 and compute the log
+predictive density of weeks 44--52. We test whether the \ac{DHF} fraction is constant with a
+$\chi^2$ test of homogeneity. Finally, we refit data simulated from known parameters, to
+check that the method recovers them. Code and data are in the folder \texttt{temperature\_model} of the project
+repository.

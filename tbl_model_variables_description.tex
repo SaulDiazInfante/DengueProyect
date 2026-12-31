@@ -1,65 +1,50 @@
-%!TEX root = ./main.tex
-\begin{figure}[h]
-	\centering
-\includegraphics[width=\textwidth]{disiase_flow.pdf}
-	\caption{Flow diagram of model \eqref{eqn:model_two_strains1}.}
-	\label{fig:disiaseflow}
+%!TEX root = main.tex
+\begin{figure}[htb]
+    \centering
+    \includegraphics[width=0.7\textwidth]{disiase_flow.pdf}
+    \caption{Flow diagram of the infection classes. The latent classes $L_{i,j}$, $E_i$ and $E_{-1}$ of
+    \cref{eqn:vector,eqn:model_two_strains1} are omitted.}\label{fig:disiaseflow}
 \end{figure}
-%
-\begin{table*}[h!]
-	\begin{center}
-		\begin{tabular}{rl}
-			\toprule
-			Symbol		&	\multicolumn{1}{c}{Meaning}
-			\\
-			\midrule
-			$M_S$
-				& Number of susceptible mosquitoes.
-			\\
-			$M_1$, $M_2$
-				&
-				 Number of infected mosquitoes with virus
-				\\
-				&
-				serotype \ac{DENV-1} or \ac{DENV-2}.
-			\\
-			$S$
-				&
-				Susceptible host population which,
-				\\
-				& never has acquired dengue.
-			\\
-			$S_{-1}$
-			&
-				Susceptible host population
-				which is immune to
-			\\
-			&
-				serotype $1$.
-			\\
-			$I_1$, $I_2$
-			&
-				First time infected host population by
-			\\
-				& serotype $1$ and $2$, respectively.
-			\\
-				$Y_{-1}^{[h]}$,
-				$Y_{-1}^{[c]}$
-				&
-				Second time infected host population with
-				\\
-				&
-				serotype 2, with \ac{DHF} and \ac{DCF},
-                \\
-                &
-                respectively.
-			\\
-		\bottomrule
-		\end{tabular}
-	\end{center}
-	\caption{
-		Meaning of variables.
-		Here we omit the explicit dependence of
-		time.
-	}\label{tbl:variable_description}
-\end{table*}
+\openq{Redraw the flow diagram with the latent classes and without births and deaths. Its labels $\theta$ and $1-\theta$ are also swapped: $\theta$ should lead to $Y_{-1}^{[h]}$.}
+\begin{table}[htb]
+    \caption{State variables. The dependence on time is omitted.}\label{tbl:variable_description}
+    \centering
+    \begin{tabular}{ll}
+        \toprule
+        Symbol & Meaning
+        \\
+        \midrule
+        	$M_S$ 
+        	&
+        		 Susceptible mosquitoes
+        \\
+        	$L_{i,j}$ 
+        	& 
+        		Mosquitoes in latent stage $j$ of serotype $i$
+        \\
+        	$M_1$, $M_2$ 
+        		& Mosquitoes infectious with \ac{DENV-1}, \ac{DENV-2}
+        \\
+    		$S$ 
+        		& Honfected
+        \\
+        	$S_{-1}$
+        		& Hosts immune to \ac{DENV-1} and susceptible to \ac{DENV-2}\\
+        	$E_1$, $E_2$, $E_{-1}$ 
+        		& Latent hosts: primary \ac{DENV-1}, primary \ac{DENV-2}, secondary \ac{DENV-2}
+        \\
+        	$I_1$, $I_2$ 
+        		& Infectious hosts, primary infection
+        \\
+        	$Y_{-1}^{[c]}$, $Y_{-1}^{[h]}$ 
+        		& Infectious hosts, secondary infection with \ac{DCF}, \ac{DHF}
+        \\
+        	$R_H$ 
+        		& Hosts still ill with \ac{DHF}, no longer infectious
+        \\
+        	$R_C$ 
+        		& Recovered hosts
+        \\
+        \bottomrule
+    \end{tabular}
+\end{table}

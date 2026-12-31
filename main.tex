@@ -1,28 +1,30 @@
-\documentclass[numbers,webpdf]{ima-authoring-template}%
-    \input{setup}
-    \begin{document}
-        \input{frontmatter}
-        \section{Introduction} \label{sec:Intro}
-            \input{introduction.tex}
-        \section{Material and methods}
-            \input{materials_and_methods.tex}
-            \subsection*{Model}
-                \input{model_introduction.tex}
-                \input{main_hypothesis.tex} 
-                \input{twoStrainsModel.tex}
-                \input{tableParameters.tex}
-            \subsection{Reproductive number estimation}
-                \input{data_analysis.tex} 
-                \input{estimation.tex}  
-        \section{$R_0$ estimation}
-            %\input{r_zero_estimation}
-        \section{An extension based on complex networks}
-            \input{complex_network}
-        \section{Results}
-            \include{results}
-        \section{Discussion}
-            \input{discussion}
-        \section{Conclusions}
-            \input{conclusions.tex}
-    \bibliography{Epidemiology-TrabajoConDaniel}{}
+% !TeX program = pdflatex
+% !TeX encoding = UTF-8
+\documentclass[numbers,webpdf]{ima-authoring-template}
+\input{setup}
+\begin{document}
+	\input{frontmatter}
+% ---------------------------------------------------------------------------
+	\section{Introduction}\label{sec:Intro}
+	\input{introduction}
+% ---------------------------------------------------------------------------
+	\section{Material and methods}\label{sec:methods}
+	\input{materials_and_methods}
+	\input{model_introduction}
+	\input{twoStrainsModel}      % also reads the variable and parameter tables
+	\input{temperature_forcing}
+	\input{r_zero}
+	\input{estimation}
+% ---------------------------------------------------------------------------
+	\section{Results}\label{sec:results}
+	\input{results}              % also reads the model-comparison and estimate tables
+% ---------------------------------------------------------------------------
+	\section{Discussion}\label{sec:discussion}
+	\input{discussion}
+	\input{complex_network}
+% ---------------------------------------------------------------------------
+	\section{Conclusions}\label{sec:conclusions}
+	\input{conclusions}
+% ---------------------------------------------------------------------------
+	\bibliography{Epidemiology-TrabajoConDaniel}
 \end{document}

@@ -1,0 +1,15 @@
+%!TEX root = main.tex
+\subsection{Extension to a network of neighbourhoods}\label{sec:network}
+The model assumes that all hosts mix homogeneously, while the cases are clearly clustered (\cref{fig:map}). The
+natural extension is a metapopulation on a network whose nodes $j=1,\dots,n$ are census areas with $N_j$ hosts.
+Mosquitoes move little, so the coupling comes from human movement. Let $\pi_{jl}$ be the fraction of time that
+residents of area $j$ spend in area $l$, and $\hat N_l=\sum_j\pi_{jl}N_j$ the population present in $l$. For one
+serotype, the forces of infection become
+\begin{equation}\label{eqn:network}
+    B_j = \sum_{l=1}^{n} \pi_{jl}\,\frac{\beta_H b}{\hat N_l}\,M_l,\qquad
+    A_l = \frac{\beta_M b}{\hat N_l}\sum_{j=1}^{n}\pi_{jl}\,I_j .
+\end{equation}
+If transmission exhausts the susceptible hosts of the most affected areas first, the outbreak can decline by local
+depletion at a moderate city-wide attack rate. This is a competitor of falling transmission that the homogeneous
+model cannot represent. We have not fitted this
+extension. It needs dated cases per census area and a model or data for $\pi_{jl}$.

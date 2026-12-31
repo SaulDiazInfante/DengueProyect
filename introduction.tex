@@ -1,72 +1,35 @@
-State the objectives of the work and provide an adequate
-background, avoiding a detailed literature survey or a
-summary of the results.
-\paragraph{Literature review).}
-\paragraph{Knowledge gap.}
-    \textbf{Cross immunity references}
-    \begin{itemize}
-        \item
-            \cite{Garba2010}
-    \end{itemize}
-    \textbf{DHF references}
-    \begin{itemize}
-        \item
-            \cite{Nuraini2007}
-    \end{itemize}
-\paragraph{Contribution}
-\paragraph{Methodology}
-\paragraph{Results}
-\paragraph{Conclusions}
+%!TEX root = main.tex
+Dengue is transmitted to humans mainly by \emph{Aedes aegypti}, whose survival, biting and capacity to
+transmit the virus depend strongly on temperature \citep{Lambrechts2011a, Mordecai2017}. Laboratory-based
+models place transmission between about \SI{18}{\celsius} and \SI{34}{\celsius}, with a maximum between
+\SI{26}{\celsius} and \SI{29}{\celsius} \citep{Mordecai2017}. Hermosillo, the capital of Sonora in the desert
+northwest of Mexico, spends the summer near or above the upper end of this range and cools quickly in
+autumn. It is therefore a natural place to ask how much of the timing of an outbreak is set by temperature.
 
+Field studies in the region support a role for temperature through mosquito longevity. In Nogales, larval
+and pupal abundance was higher than in Hermosillo, yet dengue was concentrated in Hermosillo, where adult
+mosquitoes live long enough to become infectious \citep{Ernst2016}. Later sampling found more potential
+vectors, that is, mosquitoes old enough to have survived the extrinsic incubation period, in the
+endemic cities of Hermosillo and Ciudad Obreg\'on than in Nogales \citep{Ernst2023}.
 
-\section{Introduction.}
-    \label{intro}
-    \paragraph{Contribution}
-        Our objective is to explain the dengue hemorrhagic outbreak that
-        occurred in the city of Hermosillo, located in the state of Sonora in 2010.
-        %
-    \paragraph{Severity}
-        \ac{DCF}
-        \ac{DHF} description.
-        \paragraph{ADE hypothesis}
-        \ac{DENV-1}, \ac{DENV-2}
-        reinfection as cause of hemorrhagic.
-    \paragraph{Background}
+In 2010 Hermosillo had an outbreak with both \ac{DCF} and \ac{DHF} cases. The leading explanation for
+\ac{DHF} is \ac{ADE}: a second infection with a different serotype raises the risk of severe disease
+\citep{Halstead1992, Guzman2013}, notably when the second serotype is \ac{DENV-2}
+\citep{Sangkawibha1984, OhAinle2011}. Only \ac{DENV-1} was confirmed in Sonora that year
+\citep{Vazquez2011, Reyes2017}, but serotyping was limited and \ac{DENV-2} was reported in the neighbouring
+states of Sinaloa and Baja California Sur in 2009 \citep{Vazquez2011}. An undetected introduction of
+\ac{DENV-2} is thus a plausible hypothesis. Mathematical models with two serotypes or with a hemorrhagic
+class exist \citep{Feng1997a, Nuraini2007, Garba2010}, but whether case counts separated by severity can
+reveal such an introduction has received less attention.
+\openq{The last statement on the gap in the literature needs a systematic search before submission.}
 
-	   Dengue fever is one of the diseases that has advanced in the
-    world due to climate change. One of the main strategies to control dengue has
-    been the control of mosquito population.
-
-	   As mentioned by Ernst et. al. \citet{Ernst2016} in Nogales, there
-    are much more propagating conditions than in Hermsillo. However,
-    due to the temperature, Dengue has not struck more Nogales. Can we
-    implement a second variable (related to the conditions that a
-    mosquito can reproduce, how many eggs are laid, how many hatch into larvae?).
-    We focus our studies in the state of Sonora, located at the Northwestern part of Mexico. 
-    An important case was discussed by \citet{Ernst2016}, where
-    two populations, Hermosillo and Nogales, were the subject of study.
-
-        Several authors have considered the effects of temperature on mosquito dynamics
-    , and there have also different approaches to understand dengue dynamics. Nonlinear
-    ODE systems have been proposed. For example, Esteva and Yang [] consider a model based
-    on epidemiological data to understand the effects of temperature on the intensity of
-    dengue outbreaks. 
-    In (Beck-Johnson 2013) (to read carefully),...they do similar as Esteva-Yang.
-    On (Lambrechts 2011) and (Liu-Helmersson 2014), there are studies on different parameters
-    involved in the vectorial capacity as a function of temperature and diurnal temperature range 
-    (DTR). In \citet{Marinho2016}, the authors studied the effect of
-    temperature on the life cycle of the mosquito.
-
-        However, as discussed in \citet{Ernst2016}, temperature also plays an important role in
-    the survival of the adult female mosquito. In their study, they considered two different
-    populations from northwest Mexico, Nogales and Hermosillo. In their work, it was found that
-    larval and pupal abundance was greater in Nogales, but dengue cases, where much higher in
-    the city of Hermosillo. The importance of temperature was that adult mosquitoes were able to
-    survive longer in Hermosillo and therefore, being able to transmit the virus.
-
-        From this study, it is clear that not only temperature has played an important 
-    role in dengue presence in the medium but also, there is a socioeconomical
-    factor that has to be taken into account. In case of having the ideal temperature
-    for having infected mosquitoes, but there are no favorable socio-economical conditions
-    for propagation, then a possible outbreak might not occur but only
-    might be an endemic situation.
+We ask two questions about the 2010 outbreak:
+\begin{enumerate}
+    \item Can weekly \ac{DCF} and \ac{DHF} counts distinguish the introduction of \ac{DENV-2} from an
+        outbreak of a single serotype?
+    \item Was the autumn decline caused by falling temperature or by depletion of susceptible hosts?
+\end{enumerate}
+We formulate a two-serotype host--vector model with temperature-dependent vector traits, derive its
+reproduction numbers, and fit it and its competitors to weekly incidence. The answer to the first question
+is negative, for a structural reason that we prove. The second can be answered only in part with the
+present data. We state which additional observations would settle both.

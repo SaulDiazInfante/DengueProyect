@@ -1,89 +1,61 @@
-\documentclass[tikz]{standalone}
-\usepackage{pgf}
-\usepackage{tikz}
-\usetikzlibrary{arrows, automata}
+% Flow diagram of the two-serotype model (eqs. for vectors and hosts in twoStrainsModel.tex).
+% Build: pdflatex disiase_flow.tex
+\documentclass[tikz, border=4pt]{standalone}
 \usepackage[utf8]{inputenc}
-\usepackage{verbatim}
-\tikzset{external/system call={latex \tikzexternalcheckshellescape -halt-on-error
--interaction=batchmode -jobname "\image" "\texsource" && 
-dvips -o "\image".ps "\image".dvi &&
-ps2eps "\image.ps"}}
-\tikzexternalize[shell escape=-enable-write18]
+\usepackage{amsmath}
+\usetikzlibrary{arrows.meta, calc}
 \begin{document}
-%
-  \tikzstyle{stateM}=[draw, draw=orange!60,fill=orange!40, minimum size=3em]
-  \tikzstyle{state}=[draw, draw=blue!60,fill=blue!20, minimum size=3em]
-  \tikzstyle{state_m1}=[draw, draw=blue!60,fill=blue!20, minimum size=3em]
-  \tikzstyle{state_m1h}=[draw, draw=red!60,fill=red!40, minimum size=3em]
-  \tikzstyle{init} = [pin edge={to-,thin,black}]
-  \tikzstyle{label_s} = [inner sep=2pt, align=left, sloped]
-  \begin{tikzpicture}[
-      every label/.append style = {font=\tiny}. auto,>=latex', thick
-    ]
-    \node (MS) at (0, 3) [stateM] {$M_S$};
-    \node (MS_in) at (-1.5, 3) [coordinate]{L};
-    \node (MS_out) at (1.5,4.5) [coordinate]{muMS};
-    %
-    \node (MI1) at (3, 3) [stateM] {$M_{1}$};
-    \node (MI1_out) at (4.5,4.5) [coordinate]{muMI1};
-    %
-    \node (MI2) at (6, 3) [stateM] {$M_{2}$};
-    \node (MI2_out) at (7.5,4.5) [coordinate]{muMI2};
-    %
-    \node (S) at (0, -1) [circle, state] {$S$};
-    \node (S_in) at (-1.5, -1) [coordinate]{Ls};
-    \node (S_out) at (1.75, 1) [coordinate]{muS};
-    %
-    \node (I1) at (3, -1) [circle, state] {$I_1$};
-    \node (I1_out) at (4.75, 1.0) [coordinate]{muI1};r
+\begin{tikzpicture}[
+    >={Latex[length=2mm]}, thick, font=\normalsize,
+    vector/.style  = {draw=orange!80!black, fill=orange!30, minimum size=10mm, inner sep=1pt},
+    host/.style    = {circle, draw=blue!60, fill=blue!15, minimum size=11.5mm, inner sep=0pt},
+    severe/.style  = {host, draw=red!70, fill=red!30},
+    second/.style  = {dashed},                      % absent from the one-serotype model
+    lab/.style     = {font=\small, inner sep=2pt},
+    title/.style   = {font=\small\bfseries, anchor=west}
+  ]
+  % ---- Mosquitoes ----
+  \node[title] at (-1.6, 6.3) {Mosquitoes};
+  \node[vector] (MS) at (0, 4) {$M_S$};
+  \foreach \i/\y/\s in {1/5.2/, 2/2.8/second} {
+    \foreach \j/\x in {1/3, 2/5, 3/7}
+      \node[vector, \s] (L\i\j) at (\x, \y) {$L_{\i,\j}$};
+    \node[vector, \s] (M\i) at (9, \y) {$M_{\i}$};
+    \draw[->] (L\i1) -- node[lab, above] {$3\nu$} (L\i2);
+    \draw[->] (L\i2) -- node[lab, above] {$3\nu$} (L\i3);
+    \draw[->] (L\i3) -- node[lab, above] {$3\nu$} (M\i);
+    \foreach \n in {L\i1, L\i2, L\i3, M\i}
+      \draw[->] (\n.south) -- node[lab, right] {$\mu_M$} ++(0, -0.65);
+  }
+  \draw[->] (-1.6, 4) -- node[lab, above] {$\Lambda_M$} (MS);
+  \draw[->] (MS.south) -- node[lab, right] {$\mu_M$} ++(0, -0.65);
+  \draw[->] (MS) -- node[lab, above left] {$A_1$} (L11);
+  \draw[->] (MS) -- node[lab, below left] {$A_2$} (L21);
 
-    \node (I2) at (6, -1) [circle, state] {$I_2$};
-    \node (I2_out) at (7.75, 1.0) [coordinate]{muI2};
-    %
-    \node (Sm1) at (0, -5) [circle, state_m1] {$S_{-1}$};
-    \node (Sm1_in) at (-1.5, -5) [coordinate] {Lsm1};
-    \node (Sm1_out) at (1.75, -3.0) [coordinate]{muS};
-    %
-    \node (Ym1c) at (3, -5) [circle, state_m1] {$Y_{-1}^{[c]}$};
-    \node (Ym1c_out) at (4.75, -3.0) [coordinate]{muYm1c};
-    %
-    \node (Ym1h) at (6, -5) [circle, state_m1h] {$Y_{-1}^{[h]}$};
-    \node (Ym1h_out) at (7.75, -3.0) [coordinate]{muYm1h};
-    %
-    % Vector cicle
-    \path[->] (MS_in) edge node[near start, label_s, above] {$\Lambda_M$} (MS);
-    \path[->] (MS) edge node[label_s, above] {$\mu_M M_s$} (MS_out);
-    \path[->] (MS) edge node[label_s, above] {$A_{I_1} M_s$} (MI1);
-    \path[->, draw] (MS) -- ++ (0,-1) -| node[near start, below, rotate=0] %
-    {$(A_{I_2} + A_{Y_{-1}^{[c]}} + A_{Y_{-1}^{[h]}}) M_s$} (MI2);%
-    %
-    \path[->] (MI1) edge node[label_s, above] {$\mu_M M_{1}$} (MI1_out);
-    \path[->] (MI2) edge node[label_s, above] {$\mu_M M_{2}$} (MI2_out);
-    %
-    % Human cicle
-    \path[->] (S_in) edge node[near start, above] {$\Lambda_S$} (S);
-    \path[->] (S) edge node[above]{$B_{M_1} S$} (I1);
-    \path[->] (S) edge node[label_s, above] {$\mu_H S$} (S_out);
-    \path[->, draw] (S) -- ++ (0,-1) -| node[near start, below, rotate=0]
-    {$B_{M_2} S$} (I2);
-
-    % Human cross inmunity cicle
-
-    \path[->] (Sm1_in) edge node[above] {$\Lambda_{S_{-1}}$} (Sm1);
-    \path[->] (Sm1) edge node[above,label_s]{$\theta \sigma B_{M_1} S_{-1}$} (Ym1c);
-    \path[->] (Sm1) edge node[label_s, above] {$\mu_H S$} (Sm1_out);
-    \path[->, draw] (Sm1) -- ++ (0,-1) -| node[near start, below, rotate=0]
-    {$(1-\theta) \sigma B_{M_2} S_{-1}$} (Ym1h);
-    %
-    \path[->] (I1) edge node[label_s, above]
-      {$(\alpha_c + \mu_H) I_1$} (I1_out);
-    \path[->] (I2) edge node[label_s, above]
-      {$(\alpha_c + \mu_H) I_2$} (I2_out);
-%
-%
-    \path[->] (Ym1c) edge node[label_s, above]
-      {$(\alpha_c + \mu_H) Y_{-1}^{[c]}$} (Ym1c_out);
-    \path[->] (Ym1h) edge node[label_s, above]
-      {$(\alpha_h + \mu_H) Y_{-1}^{[h]}$} (Ym1h_out);
-  \end{tikzpicture}
+  % ---- Hosts ----
+  \node[title] at (-1.6, 1.1) {Hosts};
+  \node[host] (S)  at (0, -1.2) {$S$};
+  \node[host] (E1) at (3.5, 0)  {$E_1$};
+  \node[host] (I1) at (7, 0)    {$I_1$};
+  \node[host, second] (E2) at (3.5, -2.4) {$E_2$};
+  \node[host, second] (I2) at (7, -2.4)   {$I_2$};
+  \node[host, second] (Sm) at (0, -5.6)   {$S_{-1}$};
+  \node[host, second] (Em) at (3.5, -5.6) {$E_{-1}$};
+  \node[host, second] (Yc) at (7, -4.7)   {$Y_{-1}^{[c]}$};
+  \node[severe, second] (Yh) at (7, -6.5) {$Y_{-1}^{[h]}$};
+  \node[severe, second] (H) at (10.2, -6.5) {$R_H$};
+  \node[host] (R)  at (10.2, -3.2) {$R_C$};
+  \draw[->] (S) -- node[lab, above left] {$B_1$} (E1);
+  \draw[->] (S) -- node[lab, below left] {$B_2$} (E2);
+  \draw[->] (E1) -- node[lab, above] {$\kappa$} (I1);
+  \draw[->] (E2) -- node[lab, above] {$\kappa$} (I2);
+  \draw[->] (Sm) -- node[lab, above] {$\sigma B_2$} (Em);
+  \draw[->] (Em) -- node[lab, above, sloped] {$(1-\theta)\kappa$} (Yc);
+  \draw[->] (Em) -- node[lab, below, sloped] {$\theta\kappa$} (Yh);
+  \draw[->] (I1) -- node[lab, above right] {$\alpha$} (R);
+  \draw[->] (I2) -- node[lab, above=2pt] {$\alpha$} (R);
+  \draw[->] (Yc) -- node[lab, above=3pt] {$\alpha$} (R);
+  \draw[->] (Yh) -- node[lab, below] {$\alpha$} (H);
+  \draw[->] (H) -- node[lab, right] {$\alpha_h$} (R);
+\end{tikzpicture}
 \end{document}

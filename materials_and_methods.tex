@@ -1,20 +1,25 @@
 %!TEX root = main.tex
-It was reported that in 2010 there was present only DENV-1 circulating
-Hermosillo (Tesis de Pablo. La referencia que menciona ya no se encuentra
-disponible por internet.)
-
-Provide sufficient detail to allow the work to be
-reproduced, with details of supplier and catalogue
-number when appropriate. Methods already published
-should be indicated by a reference: only relevant
-modifications should be described.
-\subsection{Data}
-    \paragraph{Data description}
-    \input{data_description.tex} 
-    \paragraph{Socioeconomic description:}
-    \paragraph{homogeneity of regarding initial growth}
-    \input{socioeconomic_homogenety.tex}
-	\begin{figure}[htb]
-		\centering
-		\includegraphics[width=1.0\textwidth, keepaspectratio]{maped_cases.png}
-	\end{figure}
+\subsection{Data}\label{sec:data}
+\paragraph{Cases.}
+    We use weekly counts of \ac{DCF} and \ac{DHF} cases reported in Hermosillo during epidemiological weeks 27
+    to 52 of 2010, with \num{2332} \ac{DCF} and \num{392} \ac{DHF} cases in total. All analyses use this series.
+    \openq{State the source of the series, the case definition (confirmed or probable; WHO 1997
+    for \ac{DHF}), and whether cases are dated by onset or by notification.}
+    \Cref{fig:map} shows a georeferenced subset of the cases, which concentrate in the north-centre and
+    northeast of the city. We do not use this subset in the fits.
+    \openq{Confirm that the mapped cases are the second series (\num{913} \ac{DCF} and \num{173} \ac{DHF}), and
+    which weeks they cover. They were described as the growth phase, but that series runs to week 52
+    and has \num{372} \ac{DCF} cases after the peak of week 42.}
+    \begin{figure}[htb]
+        \centering
+        \includegraphics[width=0.75\textwidth, keepaspectratio]{maped_cases.png}
+        \caption{Georeferenced dengue cases in Hermosillo, 2010, over census areas.}\label{fig:map}
+    \end{figure}
+    \openq{Confirm the meaning of the black and white symbols and of the shading in the map, and whether
+    the mapped cases have onset dates and census-area (AGEB) codes.}
+\paragraph{Temperature.}
+    We use hourly \SI{2}{\metre} air temperature from the ERA5 reanalysis \citep{Hersbach2020} at the grid
+    cell of the city, obtained through Open-Meteo. The monthly mean fell from \SI{32.6}{\celsius} in August to
+    \SI{25.0}{\celsius} in October and \SI{19.2}{\celsius} in November. Reanalysis does not resolve the urban heat
+    island or indoor conditions.
+    \openq{Are station temperatures, ovitrap counts or fumigation dates available for autumn 2010?}
