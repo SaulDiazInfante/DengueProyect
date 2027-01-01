@@ -1,0 +1,14 @@
+# LaTeX build files (main.pdf and main.bbl are kept in git)
+*.aux
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz
+*.toc
+# Python
+__pycache__/
+.pytest_cache/
+# macOS
+.DS_Store

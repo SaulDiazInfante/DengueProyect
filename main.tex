@@ -3,28 +3,28 @@
 \documentclass[numbers,webpdf]{ima-authoring-template}
 \input{setup}
 \begin{document}
-	\input{frontmatter}
+	\input{sections/frontmatter}
 % ---------------------------------------------------------------------------
 	\section{Introduction}\label{sec:Intro}
-	\input{introduction}
+	\input{sections/introduction}
 % ---------------------------------------------------------------------------
 	\section{Material and methods}\label{sec:methods}
-	\input{materials_and_methods}
-	\input{model_introduction}
-	\input{twoStrainsModel}      % also reads the variable and parameter tables
-	\input{temperature_forcing}
-	\input{r_zero}
-	\input{estimation}
+	\input{sections/materials_and_methods}
+	\input{sections/model_introduction}
+	\input{sections/twoStrainsModel}      % also reads the variable and parameter tables
+	\input{sections/temperature_forcing}
+	\input{sections/r_zero}
+	\input{sections/estimation}
 % ---------------------------------------------------------------------------
 	\section{Results}\label{sec:results}
-	\input{results}              % also reads the model-comparison and estimate tables
+	\input{sections/results}              % also reads the model-comparison and estimate tables
 % ---------------------------------------------------------------------------
 	\section{Discussion}\label{sec:discussion}
-	\input{discussion}
-	\input{complex_network}
+	\input{sections/discussion}
+	\input{sections/complex_network}
 % ---------------------------------------------------------------------------
 	\section{Conclusions}\label{sec:conclusions}
-	\input{conclusions}
+	\input{sections/conclusions}
 % ---------------------------------------------------------------------------
 	\bibliography{Epidemiology-TrabajoConDaniel}
 \end{document}

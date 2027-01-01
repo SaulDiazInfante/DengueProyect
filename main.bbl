@@ -1,4 +1,4 @@
-\begin{thebibliography}{25}
+\begin{thebibliography}{30}
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{\texttt{#1}}
 \expandafter\ifx\csname urlstyle\endcsname\relax
@@ -16,6 +16,18 @@ Q.~A.~t. Bosch, H.~E. Clapham, L.~Lambrechts, V.~Duong, P.~Buchy, B.~M.
 \newblock \emph{PLoS Pathogens}, 14\penalty0 (5):\penalty0 e1006965, 2018.
 \newblock ISSN 1553-7366.
 \newblock \doi{10.1371/journal.ppat.1006965}.
+
+\bibitem[Brunkard et~al.(2007)Brunkard, L{\'o}pez, Ramirez, Cifuentes,
+  Rothenberg, Hunsperger, Moore, Brussolo, Villarreal, and
+  Haddad]{Brunkard2007}
+J.~M. Brunkard, J.~L.~R. L{\'o}pez, J.~Ramirez, E.~Cifuentes, S.~J. Rothenberg,
+  E.~A. Hunsperger, C.~G. Moore, R.~M. Brussolo, N.~A. Villarreal, and B.~M.
+  Haddad.
+\newblock {Dengue fever seroprevalence and risk factors, Texas-Mexico border,
+  2004}.
+\newblock \emph{Emerging Infectious Diseases}, 13\penalty0 (10):\penalty0
+  1477--1483, 2007.
+\newblock \doi{10.3201/eid1310.061586}.
 
 \bibitem[Caldwell et~al.(2021)Caldwell, LaBeaud, Lambin, Stewart-Ibarra,
   Ndenga, Mutuku, Krystosik, Ayala, Anyamba, Borbor-Cordova, Damoah,
@@ -135,6 +147,14 @@ L.~Lambrechts, K.~P. Paaijmans, T.~Fansiri, L.~B. Carrington, L.~D. Kramer,
 \newblock
   \doi{10.1073/pnas.1101377108/-/DCSupplemental.www.pnas.org/cgi/doi/10.1073/pnas.1101377108}.
 
+\bibitem[Montoya et~al.(2021)Montoya, Tocto-Erazo, and
+  Olmos-Liceaga]{Montoya2021}
+J.~A. Montoya, M.~R. Tocto-Erazo, and D.~Olmos-Liceaga.
+\newblock {Effect of daily periodic human movement on dengue dynamics: the case
+  of the 2010 outbreak in Hermosillo, Mexico}.
+\newblock \emph{Applied Mathematical Modelling}, 97:\penalty0 1--20, 2021.
+\newblock \doi{10.1016/j.apm.2021.04.001}.
+
 \bibitem[Mordecai et~al.(2017)Mordecai, Cohen, Evans, Gudapati, Johnson, Lippi,
   Miazgowicz, Murdock, Rohr, Ryan, Savage, Shocket, Stewart~Ibarra, Thomas, and
   Weikel]{Mordecai2017}
@@ -163,6 +183,17 @@ M.~OhAinle, A.~Balmaseda, A.~R. Macalalad, Y.~Tellez, Z.~M. C., S.~Sabor\'io,
   Between Viral Genetics and Serotype-Specific Immunity}.
 \newblock \emph{Sci Transl Med.}, 114\penalty0 (3):\penalty0 1 --29, 2011.
 \newblock \doi{10.1126/scitranslmed.3003084}.
+
+\bibitem[Pav{\'i}a-Ruz et~al.(2018)Pav{\'i}a-Ruz, Rojas, Villanueva, Granja,
+  Balam-May, Longini, Halloran, Manrique-Saide, and
+  G{\'o}mez-Dant{\'e}s]{PaviaRuz2018}
+N.~Pav{\'i}a-Ruz, D.~P. Rojas, S.~Villanueva, P.~Granja, A.~Balam-May, I.~M.
+  Longini, M.~E. Halloran, P.~Manrique-Saide, and H.~G{\'o}mez-Dant{\'e}s.
+\newblock {Seroprevalence of dengue antibodies in three urban settings in
+  Yucatan, Mexico}.
+\newblock \emph{The American Journal of Tropical Medicine and Hygiene},
+  98\penalty0 (4):\penalty0 1202--1208, 2018.
+\newblock \doi{10.4269/ajtmh.17-0382}.
 
 \bibitem[Pinho et~al.(2010)Pinho, Ferreira, Esteva, Barreto, Morato~e Silva,
   and Teixeira]{Pinho2010}
@@ -224,6 +255,19 @@ R.~Streatfield, G.~Bielby, and D.~Sinclair.
   \url{http://www.sciencedirect.com/science/article/pii/014067369391692F}.
 \newblock Originally published as Volume 2, Issue 8870.
 
+\bibitem[Undurraga et~al.(2015)Undurraga, Betancourt-Cravioto,
+  Ramos-Casta{\~n}eda, Mart{\'i}nez-Vega, M{\'e}ndez-Galv{\'a}n, Gubler,
+  Guzm{\'a}n, Halstead, Harris, Kuri-Morales, Tapia-Conyer, and
+  Shepard]{Undurraga2015}
+E.~A. Undurraga, M.~Betancourt-Cravioto, J.~Ramos-Casta{\~n}eda,
+  R.~Mart{\'i}nez-Vega, J.~M{\'e}ndez-Galv{\'a}n, D.~J. Gubler, M.~G.
+  Guzm{\'a}n, S.~B. Halstead, E.~Harris, P.~Kuri-Morales, R.~Tapia-Conyer, and
+  D.~S. Shepard.
+\newblock {Economic and disease burden of dengue in Mexico}.
+\newblock \emph{PLoS Neglected Tropical Diseases}, 9\penalty0 (3):\penalty0
+  e0003547, 2015.
+\newblock \doi{10.1371/journal.pntd.0003547}.
+
 \bibitem[van~den Driessche and Watmough(2002)]{vandenDriessche2002}
 P.~van~den Driessche and J.~Watmough.
 \newblock {Reproduction numbers and sub-threshold endemic equilibria for
@@ -258,5 +302,13 @@ WHO.
 \newblock
   \url{http://www.who.int/csr/resources/publications/dengue/Denguepublication/en/},
   1997 (accessed May, 2018).
+
+\bibitem[{World Health Organization}(2009)]{WHO2009}
+{World Health Organization}.
+\newblock \emph{Dengue: Guidelines for Diagnosis, Treatment, Prevention and
+  Control}.
+\newblock World Health Organization, Geneva, 2009.
+\newblock ISBN 978-92-4-154787-1.
+\newblock WHO/HTM/NTD/DEN/2009.1.
 
 \end{thebibliography}

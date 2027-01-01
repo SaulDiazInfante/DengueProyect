@@ -2,7 +2,7 @@
 import json
 import numpy as np
 import model as M
-ROOT = M.HERE.parent
+ROOT = M.HERE.parent / "tables"
 NAME = {"constant": "None", "thermal": "Thermal traits", "abundance": "Traits + recruitment",
         "microclimate": "Traits, damped temperature", "gaussian": "Bell curve in $T$", "free": r"Free $\beta(t)$, no $T$"}
 load = lambda t: {s["variant"]: s for s in json.load(open(M.HERE / f"results/summary_{t}.json")) if s["weeks_fitted"] == 26}

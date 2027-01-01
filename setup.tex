@@ -1,54 +1,25 @@
 \usepackage[english]{babel}
 \usepackage{doi}
-\usepackage{amsmath, amsthm, bm, mathrsfs}
-\usepackage{bbold}
+\usepackage{amsmath, amsthm}
 \usepackage{booktabs}
 \usepackage{graphicx}
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
-\usepackage{siunitx}
-\usepackage{xspace}
-\usepackage{color}
-\usepackage{proba}
 \usepackage{natbib}
 \usepackage[usenames,dvipsnames,svgnames,table]{xcolor}
 \usepackage{enumerate}
 \usepackage{cleveref}
-\usepackage{paralist}
+\usepackage{paralist}          % sets the list spacing
 \usepackage{placeins}
 \usepackage[textwidth=1in, textsize=tiny]{todonotes}
-\usepackage{bigints}
-\usepackage[title,titletoc,toc]{appendix}
 \usepackage{siunitx}
 \usepackage{acro}
 
-
+\graphicspath{{figures/}}
 \PassOptionsToPackage{pagebackref=true}{hyperref}
 
-%\graphicspath{{Fig/}}
-
-% line numbers
-%\usepackage[mathlines, switch]{lineno}
-%\usepackage[right]{lineno}
-\DeclareMathAlphabet{\mathpzc}{OT1}{pzc}{m}{it}
-\newcommand{\fin}{\vrule height3pt width3pt depth2pt}
-\newcommand{\normL}[1]{\left[\mathbb{E}\left|#1\right|^2\right]^{1/2}}
-\newcommand{\ms}[1]{\mathbb{E}\left|#1\right|^2}
-\newcommand{\mep}[1]{\mathbb{E}|#1|^p}
-\newcommand{\m}[1]{\mathbb{E}#1}
-\newcommand{\Prob}[1]{\mathbb{P}\left[#1\right]}
-\newcommand{\meanp}[2]{\mathbb{E}\left|#1\right|^{#2}}
-\newcommand{\condexp}[2]{\mathbb{E}\left[#1|#2\right]}
-\newcommand{\lftrght}[3]{\left#2 #1\right #3}\DeclareMathOperator{\tr}{tr}
-\newcommand{\innerprod}[2]{\left\langle#1, #2\right\rangle}
-\newcommand*{\eg}{e.g.,\xspace}
-\newcommand*{\ie}{i.e.,\xspace}
-
-%\newcommand*{\todo}[1]{\textcolor{BrickRed}{#1}\\}
 \newcommand{\crefrangeconjunction}{--}
 \crefrangeformat{equation}{(#3#1#4)--(#5#2#6)}
-\DeclareMathOperator{\diag}{diag}
-\DeclareMathOperator*{\as}{a.s.}
 %
 \DeclareAcronym{DENV-1}{
 	short = DENV-1 ,
@@ -71,15 +42,22 @@
 	short = DHF ,
 	long = Dengue Hemorrhagic Fever
 }
+\DeclareAcronym{AGEB}{
+	short = AGEB ,
+	long = {Mexican census area (\emph{\'area geoestad\'istica b\'asica})}
+}
+\DeclareAcronym{NS1}{
+	short = NS1 ,
+	long = nonstructural protein 1
+}
+\DeclareAcronym{IgM}{
+	short = IgM ,
+	long = immunoglobulin M
+}
 \bibliographystyle{abbrvnat}
 \setcitestyle{authoryear,open={(},close={)}}
-\newcommand{\tinytodo}[2][]
-{\todo[caption={#2}, size=\tiny, #1]{
-    \renewcommand{\baselinestretch}{0.5}\selectfont#2\par}
-}
 \renewcommand{\theequation}{\thesection.\arabic{equation}}
 \numberwithin{equation}{section}
-\def\citeasnoun{\cite}
 % Questions the authors still have to answer; remove before submission.
 \newcommand{\openq}[1]{\todo[inline, size=\small]{\textbf{Open question.} #1}}
 \newtheorem{proposition}{Proposition}

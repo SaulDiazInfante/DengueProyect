@@ -1,4 +1,4 @@
-%!TEX root = main.tex
+%!TEX root = ../main.tex
 \begin{assumption}
  	  Under the above epidemiological hypothesis we make the following  
     assumptions.
@@ -31,6 +31,9 @@
         \ac{DHF} are then still ill: they pass through a non-infectious class
         $R_H$ and recover at rate $\alpha_h$. Their mean time to recovery is
         $1/\alpha+1/\alpha_h$, longer than the $1/\alpha$ of the other hosts.
+        We take $1/\alpha_h=4$ days, the midpoint of the 3 to 5 days given by
+        a critical phase of 24--48 hours, which starts at about the end of
+        fever, and a recovery phase of 48--72 hours \citep{WHO2009}.
 \end{enumerate}
 %
 \paragraph{Equations.}
@@ -161,5 +164,5 @@ When both serotypes circulate it changes as one replaces the other. A trend
 in the \ac{DHF} fraction would therefore be informative, but a constant
 fraction is compatible with either hypothesis.
 
-\input{tbl_model_variables_description}
-\input{tableParameters}
+\input{tables/tbl_model_variables_description}
+\input{tables/tableParameters}

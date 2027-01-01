@@ -1,11 +1,15 @@
-%!TEX root = main.tex
+%!TEX root = ../main.tex
 \begin{figure}[htb]
     \centering
-    \includegraphics[width=0.7\textwidth]{disiase_flow.pdf}
-    \caption{Flow diagram of the infection classes. The latent classes $L_{i,j}$, $E_i$ and $E_{-1}$ of
-    \cref{eqn:vector,eqn:model_two_strains1} are omitted.}\label{fig:disiaseflow}
+    \includegraphics[width=0.8\textwidth]{disiase_flow.pdf}
+    \caption{Flow diagram of the two-serotype model, \cref{eqn:vector,eqn:model_two_strains1}. Squares are
+    mosquito classes and circles are host classes; red marks \ac{DHF}. Hosts in $R_H$ are still
+    ill but no longer infectious. Labels are per-capita rates, except
+    for the recruitment $\Lambda_M$. The infection rates $A_i$ and $B_i$ (\cref{eqn:forces}) couple the two
+    populations: $A_i$ depends on the hosts, and $B_i$ on the mosquitoes, infectious with serotype $i$. Dashed
+    classes are absent from the one-serotype model, where hosts with past \ac{DENV-1} infection are
+    immune.}\label{fig:disiaseflow}
 \end{figure}
-\openq{Redraw the flow diagram with the latent classes and without births and deaths. Its labels $\theta$ and $1-\theta$ are also swapped: $\theta$ should lead to $Y_{-1}^{[h]}$.}
 \begin{table}[htb]
     \caption{State variables. The dependence on time is omitted.}\label{tbl:variable_description}
     \centering
@@ -26,7 +30,7 @@
         		& Mosquitoes infectious with \ac{DENV-1}, \ac{DENV-2}
         \\
     		$S$ 
-        		& Honfected
+        		& Hosts never infected
         \\
         	$S_{-1}$
         		& Hosts immune to \ac{DENV-1} and susceptible to \ac{DENV-2}\\

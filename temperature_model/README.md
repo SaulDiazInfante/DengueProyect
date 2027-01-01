@@ -9,7 +9,7 @@ It is fitted directly to **weekly incidence** (negative binomial) by parallel-te
 | `fit.py` | `python fit.py --data repo\|r --reporting vague\|informed\|fixed` |
 | `recover.py` | Simulate from known parameters, refit, check coverage |
 | `dhf_fraction.py` | Test whether the DHF share is constant |
-| `tables.py` | Writes `../tbl_model_comparison.tex` and `../tbl_estimates.tex` |
+| `tables.py` | Writes `../tables/tbl_model_comparison.tex` and `../tables/tbl_estimates.tex` |
 | `plot.py`, `test_model.py` | Manuscript figures; tests (`python -m pytest`) |
 
 **Variants:** `constant`, `thermal` (published traits at outdoor temperature), `abundance`
@@ -22,13 +22,14 @@ free; `_1s` = one serotype, constant DHF share. The manuscript is based on `_1s`
 **Fixed, not estimated:** N = 283,492; sigma = 1; 5-day infectious and 5.9-day latent periods; 3-day floor on mosquito lifespan.
 
 **Data**
-- `weekly_cases.csv`: `*_repo` from geo_stego_py `data/unused/*.dat`; `*_r` from the R project's CSV.
+- `weekly_cases.csv`: `*_repo` from geo_stego_py `data/unused/*.dat`; `*_r` from the R project's CSV (`../archive/EstimationDengueHemorrhagic/`).
   They disagree (2,335 vs 916 DF cases over the full year; 2,332 vs 913 in weeks 27-52, as in the manuscript,
   where they are series A and B); Saul confirmed on
   2026-12-30 that A (`*_repo`) is the correct one. The manuscript uses only A; the fits to B are kept in `results/`.
 - `hermosillo_era5_hourly_2010.csv`: ERA5 via Open-Meteo (CC BY 4.0). Reanalysis, not a station.
-- Thermal responses: Table 3 of doi 10.1038/s41467-021-21496-7, read through search extracts;
-  check against the article before publication (the MDR exponent is misprinted there).
+- Thermal responses: Table 3 of doi 10.1038/s41467-021-21496-7, checked against
+  the article on 2027-01-01. The MDR exponent is misprinted there; 7.86e-05 is the value in the authors' code
+  (github.com/jms5151/SEI-SEIR_Arboviruses).
 
 **Known limits:** the free-reporting fits of `free_1s`, `microclimate_1s` and (series r) `gaussian_1s` are
 bimodal and not converged. The un-suffixed two-serotype fits overshoot the peak because 10% immunity is too

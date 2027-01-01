@@ -1,4 +1,4 @@
-%!TEX root = main.tex
+%!TEX root = ../main.tex
 \subsection{Severity counts do not identify the serotype}\label{sec:res_serotype}
 The \ac{DHF} fraction of reported cases was \SI{14.3}{\percent} over weeks 35--50. We found no clear
 evidence that it changed with time ($\chi^2_{15}=19.8$, $P=0.18$).
@@ -12,7 +12,7 @@ two-serotype posterior is wide: $f$ ranges from about \num{0.2} to \num{0.9} and
 Some particular versions of the hypothesis do fit worse. With $f=0.1$ and equal initial numbers of both
 serotypes, WAIC is \num{18} to \num{25} units above the reference when reporting is free, because secondary
 infections are then too few to produce the observed \ac{DHF} cases.
-\input{tbl_model_comparison}
+\input{tables/tbl_model_comparison}
 
 \subsection{Depletion or falling transmission}\label{sec:res_decline}
 \paragraph{Reporting free.}
@@ -48,7 +48,7 @@ temperature lies between the two, with an optimum of \SI{29.4}{\celsius} [28.2, 
 With thermal traits and free reporting, the mean of $\mathcal{R}_0(t)$ over weeks 35 to 42 is \numrange{3.1}{3.2} for both
 models (\cref{tbl:estimates}). It depends on the fixed infectious and latent periods, whose uncertainty is not
 included.
-\input{tbl_estimates}
+\input{tables/tbl_estimates}
 
 When the models are fitted to weeks 27--43 with free reporting, the log predictive density of weeks 44--52
 hardly differs between them (\num{-64.7} to \num{-66.3} for the models without forcing, with thermal

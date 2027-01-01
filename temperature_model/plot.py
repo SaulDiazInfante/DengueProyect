@@ -32,4 +32,4 @@ for d, S in (("repo", "A"),):  # series B ("r") is not analysed in the manuscrip
     a.set_title("(d) Transmission index R(t), weekly mean, 3% reported", loc="left", fontsize=10)
     for a in ax[1]: a.set_xlabel("Epidemiological week, 2010")
     for a in ax.flat: a.grid(axis="y", color="#eeeeee", lw=.8); a.set_axisbelow(True)
-    fig.savefig(M.HERE.parent / f"model_fit_series{S}.pdf"); fig.savefig(M.HERE / f"results/fit_series{S}.png", dpi=130); plt.close(fig)
+    fig.savefig(M.HERE.parent / f"figures/model_fit_series{S}.pdf"); fig.savefig(M.HERE / f"results/fit_series{S}.png", dpi=130); plt.close(fig)

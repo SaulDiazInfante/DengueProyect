@@ -1,0 +1,36 @@
+%!TEX root = ../main.tex
+\subsection{Data}\label{sec:data}
+\paragraph{Cases.}
+    We use weekly counts of \ac{DCF} and \ac{DHF} cases reported in Hermosillo during epidemiological weeks 27
+    to 52 of 2010, with \num{2332} \ac{DCF} and \num{392} \ac{DHF} cases in total. All analyses use this series.
+    The series comes from the nominal surveillance records of the 2010 outbreak, which hold one row per case
+    with the date and epidemiological week of symptom onset, the clinical classification as \ac{DCF} or \ac{DHF},
+    and the census area (\ac{AGEB}) of residence. Every record is laboratory confirmed, by \ac{NS1} antigen,
+    \ac{IgM} capture or viral isolation. Cases are therefore dated by onset, not by notification. The same
+    records underlie the analysis of \citet{Reyes2017}, who report \num{2730} confirmed cases for Hermosillo,
+    and that of \citet{Montoya2021}.
+    Of the \num{2728} records, \num{418} were hospitalised and four died. Virus was isolated in \num{25},
+    all of them \ac{DENV-1}.
+    The host population, $N_H=\num{283492}$, is that of the affected census areas only, not of the whole city.
+    \openq{The \num{273} \ac{AGEB}s with at least one case hold \num{648861} inhabitants in the 2010 census,
+    not \num{283492}. Which subset does $N_H$ count? Since only $pN_H$ is identified, this scales the reported
+    fraction and the attack rate by a factor of more than two.}
+    \Cref{fig:map} shows a georeferenced subset of the cases, which concentrate in the north-centre and
+    northeast of the city. We do not use this subset in the fits.
+    The second series (\num{913} \ac{DCF} and \num{173} \ac{DHF}) covers the growth phase of the outbreak. It
+    agrees with the first up to week 28 and falls increasingly short of it afterwards, from about four fifths in
+    week 35 to a third after the peak, so it is not a complete count of the later weeks. We therefore use the
+    full series throughout.
+    \begin{figure}[htb]
+        \centering
+        \includegraphics[width=0.75\textwidth, keepaspectratio]{maped_cases.png}
+        \caption{Georeferenced dengue cases in Hermosillo, 2010, over census areas.}\label{fig:map}
+    \end{figure}
+    \openq{Confirm the meaning of the black and white symbols and of the shading in the map, and whether
+    the mapped cases have onset dates and census-area (AGEB) codes.}
+\paragraph{Temperature.}
+    We use hourly \SI{2}{\metre} air temperature from the ERA5 reanalysis \citep{Hersbach2020} at the grid
+    cell of the city, obtained through Open-Meteo. The monthly mean fell from \SI{32.6}{\celsius} in August to
+    \SI{25.0}{\celsius} in October and \SI{19.2}{\celsius} in November. Reanalysis does not resolve the urban heat
+    island or indoor conditions.
+    \openq{Are station temperatures, ovitrap counts or fumigation dates available for autumn 2010?}

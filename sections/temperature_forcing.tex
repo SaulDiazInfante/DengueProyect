@@ -1,4 +1,4 @@
-%!TEX root = main.tex
+%!TEX root = ../main.tex
 \subsection{Temperature forcing}\label{sec:forcing}
 The vector traits follow published thermal responses of \emph{Ae. aegypti} \citep{Caldwell2021, Mordecai2017}
 (\cref{tbl:traits}), which are either Bri\`ere, $cT(T-T_0)\sqrt{T_m-T}$, or quadratic, $c(T-T_0)(T-T_m)$, and zero
@@ -7,7 +7,8 @@ nonlinear response is not the response at the mean temperature. We impose a mini
 \num{3} days, since the fitted curve reaches zero at \SI{37.7}{\celsius}.
 \begin{table}[htb]
     \caption{Thermal responses of \emph{Ae. aegypti} \citep[Table 3]{Caldwell2021}; rates per day.
-    B: Bri\`ere; Q: quadratic.}\label{tbl:traits}
+    B: Bri\`ere; Q: quadratic. The exponent of $c$ for $d$ is misprinted in the source; we use the value in
+    the code published with it.}\label{tbl:traits}
     \centering
     \begin{tabular}{llcccc}
         \toprule
@@ -24,8 +25,6 @@ nonlinear response is not the response at the mean temperature. We impose a mini
         \bottomrule
     \end{tabular}
 \end{table}
-\openq{Check \cref{tbl:traits} against the published article: the coefficients were read from search extracts, and
-the exponent of the development rate is misprinted there.}
 
 We compare six forms of forcing, with mosquito recruitment $\Lambda_M = m N_H\,\mu_M(\SI{27}{\celsius})\,g(t)$:
 \begin{itemize}
