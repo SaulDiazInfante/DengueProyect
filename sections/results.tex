@@ -5,41 +5,48 @@ evidence that it changed with time ($\chi^2_{15}=19.8$, $P=0.18$).
 
 With prior immunity $f$ and the initial share of \ac{DENV-2} free, the two-serotype model fits as well as the
 one-serotype model and no better (\cref{tbl:model_comparison}). Under thermal forcing and free reporting, the
-difference in WAIC between them is less than \num{0.1}. As \cref{prop:ident} suggests, the
+difference in WAIC between them is less than one unit. As \cref{prop:ident} suggests, the
 two-serotype posterior is wide: $f$ ranges from about \num{0.2} to \num{0.9} and $\theta$ from about \num{0.2} to
 \num{0.9} (\cref{tbl:estimates}). The data thus neither support nor exclude the introduction of \ac{DENV-2}.
 
 Some particular versions of the hypothesis do fit worse. With $f=0.1$ and equal initial numbers of both
-serotypes, WAIC is \num{18} to \num{25} units above the reference when reporting is free, because secondary
+serotypes, WAIC is \num{20} to \num{26} units above the reference when reporting is free, because secondary
 infections are then too few to produce the observed \ac{DHF} cases.
 \input{tables/tbl_model_comparison}
 
 \subsection{Depletion or falling transmission}\label{sec:res_decline}
 \paragraph{Reporting free.}
 All forms of forcing reproduce the epidemic curve (\cref{fig:model_fit}a). Even without
-temperature the one-serotype model peaks in week 43 with \num{319} expected cases, where the observed
+temperature the one-serotype model peaks in week 43 with \num{326} expected cases, where the observed
 maximum of \num{324} was reached in weeks 42 and 45. It does so by infecting nearly all susceptible hosts, with a reported fraction near
-\SI{1}{\percent} or below. Thermal traits improve WAIC by \num{9.8} (standard error \num{6.4}), which is suggestive at most. The estimated attack rate remains above
+\SI{0.5}{\percent}. Thermal traits improve WAIC by \num{8.7} (standard error \num{6.5}), which is suggestive at most. The estimated attack rate remains above
 \SI{80}{\percent} (\cref{tbl:estimates}). For the free $\beta(t)$, the
 posterior has two modes, one with a high and one with a low attack rate, and the chains did not mix well enough to
 weigh them.
 
 \paragraph{Reporting fixed.}
 Here we fix the reported fraction at \SI{3}{\percent}.
-The models now separate clearly (\cref{fig:model_fit}b). Without forcing, the expected total is about three times
-the observed one. Thermal traits reduce WAIC by only about \num{12} (\num{4}). The free $\beta(t)$ reduces it by
-\num{70} (\num{11}), with an attack rate of \num{0.31} [0.27, 0.37].
+The models now separate clearly (\cref{fig:model_fit}b). Without forcing, the expected total is about seven
+times the observed one, since \SI{3}{\percent} reporting of an outbreak that infects \SI{90}{\percent} of
+\num{648861} hosts would mean some \num{17000} reported cases. Every form of forcing removes that excess:
+thermal traits now reproduce the observed total (\num{2223} expected against \num{2332} observed) and reduce
+WAIC by \num{25} (\num{12}), and the free $\beta(t)$ reduces it by \num{97} (\num{14}). They do so with an attack
+rate near \num{0.14}, \numrange{0.12}{0.16} for the free $\beta(t)$, which is what \SI{3}{\percent} reporting of
+\num{2332} cases implies in this population. The totals agree, but the shapes do not: thermal traits
+underestimate weeks 38 to 43 by a factor of two or more and peak in week 45, whereas the bell curve and the free
+$\beta(t)$ follow the rise and peak in weeks 42 to 44. The advantage of forcing under fixed reporting is thus
+one of size first and of timing second.
 
 The estimated transmission index declines smoothly from about week 40 and crosses one around weeks 44 to 46
 (\cref{fig:model_fit}d). In weeks 39 to 41 the mean temperature was still \SIrange{26}{30}{\celsius}, close to
 the thermal optimum, and laboratory traits predict high transmission until week 44. The bell curve in
-temperature lies between the two, with an optimum of \SI{29.4}{\celsius} [28.2, 31.1].
+temperature lies between the two, with an optimum of \SI{29.7}{\celsius} [28.5, 31.4].
 \begin{figure}[htb]
     \centering
     \includegraphics[width=\textwidth]{model_fit_seriesA.pdf}
     \caption{One-serotype model fitted to the weekly counts. (a, b)~Observed \ac{DCF} cases and posterior median of the
-    expected cases, with 95\% credible bands, for a free and a fixed reported fraction. The axis in (b) is cut: the models without
-    forcing and with thermal traits exceed it. (c)~ERA5 air temperature. (d)~Transmission index of
+    expected cases, with 95\% credible bands, for a free and a fixed reported fraction. The axis in (b) is cut: the model without
+    forcing exceeds it. (c)~ERA5 air temperature. (d)~Transmission index of
     \cref{eqn:rzero} for the fits in (b).}\label{fig:model_fit}
 \end{figure}
 
@@ -51,10 +58,10 @@ included.
 \input{tables/tbl_estimates}
 
 When the models are fitted to weeks 27--43 with free reporting, the log predictive density of weeks 44--52
-hardly differs between them (\num{-64.7} to \num{-66.3} for the models without forcing, with thermal
-traits, with the bell curve and with free $\beta(t)$). Data up to the peak therefore do not reveal the mechanism
+differs little between them: \num{-65.8} with thermal traits, \num{-68.1} without forcing, \num{-69.5} with
+free $\beta(t)$ and \num{-72.4} with the bell curve. Data up to the peak therefore do not reveal the mechanism
 of the decline. With \SI{3}{\percent} reporting, the free $\beta(t)$ and the bell curve predict better
-(\num{-68.4} and \num{-72.7}) than thermal traits (\num{-81.4}) and no forcing (\num{-88.6}).
+(\num{-67.7} and \num{-72.7}) than thermal traits (\num{-92.6}) and no forcing (\num{-112.4}).
 
 \subsection{Recovery of known parameters}\label{sec:res_recovery}
 In 20 data sets simulated from the one-serotype model with thermal traits, the \SI{95}{\percent} intervals contained

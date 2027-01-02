@@ -1,7 +1,7 @@
-log_m        true   2.84  mean of medians   2.87  covered 18/20
-log_I0       true   5.10  mean of medians   4.99  covered 19/20
-log_p        true  -4.55  mean of medians  -4.53  covered 19/20
-logit_theta  true  -0.67  mean of medians  -0.41  covered 20/20
-log_k        true   2.13  mean of medians   2.10  covered 18/20
-logit_f      true  -0.05  mean of medians  -0.28  covered 20/20
-logit_share2 true   1.03  mean of medians   0.90  covered 20/20
+log_m        true   2.85  mean of medians   2.90  covered 19/20
+log_I0       true   5.84  mean of medians   5.62  covered 20/20
+log_p        true  -5.36  mean of medians  -5.31  covered 20/20
+logit_theta  true  -0.59  mean of medians  -0.50  covered 20/20
+log_k        true   2.14  mean of medians   2.13  covered 20/20
+logit_f      true  -0.20  mean of medians  -0.32  covered 20/20
+logit_share2 true   1.02  mean of medians   0.99  covered 20/20

@@ -19,7 +19,10 @@ temperature), `gaussian` (bell curve in daily temperature), `free` (random-walk 
 **Suffixes:** none = two serotypes, 10% prior immunity, equal seeding; `_2f` = two serotypes with both
 free; `_1s` = one serotype, constant DHF share. The manuscript is based on `_1s` and `_2f`.
 
-**Fixed, not estimated:** N = 283,492; sigma = 1; 5-day infectious and 5.9-day latent periods; 3-day floor on mosquito lifespan.
+**Fixed, not estimated:** N = 648,861, the 2010 census population (`POB1`) of the 273 AGEBs with at least
+one case, summed from `casos_dengue_2010_AGEB2010.dbf`; the earlier value 283,492 appears in no repository
+and its subset was never identified. Only p x N is identifiable, so the vague-reporting fits are unchanged
+apart from p; the 3% fits change. The fits at N = 283,492 are kept in `results/N_283492/`. Also fixed: sigma = 1; 5-day infectious and 5.9-day latent periods; 3-day floor on mosquito lifespan.
 
 **Data**
 - `weekly_cases.csv`: `*_repo` from geo_stego_py `data/unused/*.dat`; `*_r` from the R project's CSV (`../archive/EstimationDengueHemorrhagic/`).

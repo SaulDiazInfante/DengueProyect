@@ -12,7 +12,7 @@ from numba import njit
 HERE = Path(__file__).parent
 START, WEEK0, NWEEKS = pd.Timestamp("2010-07-04"), 27, 26
 DAYS = 7 * NWEEKS
-N_HOST = 283492.0        # manuscript value; only p * N_HOST is identifiable
+N_HOST = 648861.0       # 2010 census population of the 273 AGEBs with at least one case; only p * N_HOST is identifiable
 SIGMA = 1.0              # DENV-2 susceptibility of DENV-1 immunes (not identifiable here)
 F_IMMUNE = 0.10          # share with past DENV-1 (as in geo_stego_py: 3766/37409)
 GAMMA, IIP = 1 / 5.0, 1 / 5.9   # per day: recovery, end of host latency

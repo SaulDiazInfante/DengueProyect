@@ -1,4 +1,4 @@
-# Handoff, 2027-01-01
+# Handoff, 2027-01-01 (third part)
 
 ## State
 - The manuscript builds with `latexmk -pdf main.tex` (15 pages, no errors or undefined references).
@@ -7,9 +7,10 @@
   (Figure 2 is also there, in `tbl_model_variables_description.tex`), figures in `figures/`. `archive/` holds files the
   manuscript does not use.
 - Model code, data and saved fits are in `temperature_model/` (see its README). All 6 tests pass
-  (`cd temperature_model && python3 -m pytest`). No fits are running or need rerunning.
-- Work is on the local branch `revision-2026-12` (not pushed). `master` still has the manuscript from before this work
-  (`8fe0b9b`).
+  (`cd temperature_model && python3 -m pytest`). No fits are running or need rerunning; everything in
+  `results/` was produced at `N_HOST` = 648,861.
+- Work is on the branch `revision-2026-12`, pushed to `origin`. `master` still has the manuscript from before this
+  work (`8fe0b9b`); nothing has been merged.
 - `tables/tbl_estimates.tex` was reformatted by hand. Running `tables.py` overwrites it (same numbers, old layout).
 
 ## Done on 2026-12-30
@@ -43,11 +44,35 @@
   the growth phase.)
 - Literature search for question 3 done; see "Evidence found for f and p" below.
 
+## Done on 2027-01-01 (third part): refit at N_H = 648,861
+Saul asked to refit with the 2010 census population. `N_HOST` in `model.py` is now 648,861, the sum of `POB1`
+over the 273 AGEBs with at least one case, recomputed from `casos_dengue_2010_AGEB2010.dbf` (the CSV mangles
+`CVEGEO`). The figure 283,492 appears in none of the five sibling repositories, and no subset of the AGEBs
+reproduces it (>=8 cases gives 294,580; "Muy bajo" marginalisation gives 293,636), so it was dropped.
+Every `repo` and `r` fit, both tables, the figure and the two recovery checks were rerun. The fits at the old
+value are kept in `temperature_model/results/N_283492/`.
+
+What changed:
+- **Free reporting: nothing but p.** WAIC, attack rates and R_0 are the same to within Monte Carlo error, and p
+  falls by exactly 283,492/648,861 = 0.437 (1.17 % -> 0.52 %). This is Proposition `prop:ident` in practice: only
+  p*N_H is identified. The one exception is `free_1s`, which was already flagged as bimodal and has now settled in
+  the other mode.
+- **3 % reporting: the case for forcing roughly doubles.** Thermal traits go from -12.3 (4.3) to -24.7 (12.2) WAIC
+  units against no forcing, the bell curve from -31.6 to -58.7, the free beta(t) from -69.6 to -96.6. The attack
+  rate implied by 3 % reporting is now 0.14, not 0.31, so the forced models no longer have to infect most of the
+  city. The model without forcing overshoots the total sevenfold (was threefold).
+- **But the shape still fails.** Thermal traits now match the total (2,223 against 2,332) while underestimating
+  weeks 38-43 by a factor of two and peaking in week 45. Said so in the results and the discussion.
+- Text updated by hand: `results.tex` (peak 326, p near 0.5 %, WAIC 8.7 (6.5), sevenfold overshoot, 25 (12) and
+  97 (14), optimum 29.7 C, all four forecast densities), `discussion.tex` (0.5 %, one host in seven, the timing
+  paragraph), `materials_and_methods.tex`, `tableParameters.tex`, the Figure 3 caption (only the unforced model
+  now leaves the axis). The abstract and conclusions needed no change.
+- Recovery checks rerun: coverage 18-20/20 (one serotype) and 19-20/20 (two), as before.
+
 ## Start here
-1. **N_H discrepancy (most important).** The 273 AGEBs with at least one case hold 648,861 inhabitants in the 2010
-   census, not 283,492. Where does 283,492 come from? Only p*N_H is identified, so this scales the reported
-   fraction and the attack rate by more than two. An orange box in the data section asks this.
-2. Decide whether to replace the illustrative 3 % reporting with a value from the literature below. Needs a refit.
+1. Decide whether to replace the illustrative 3 % reporting with a value from the literature below. Needs a refit.
+2. The old 283,492 is unexplained. If it came from a source we have not seen (a patch population, an urban
+   locality, a different census product), say which, because it sets the scale of p and of the attack rate.
 
 ### Evidence found for f and p (2027-01-01, exhaustive search)
 - **No serosurvey exists for Hermosillo or Sonora.** Searched PubMed (3 queries), Consensus (100 papers), and the
@@ -74,9 +99,8 @@
 1. ANSWERED 2026-12-30: series A (2,332 DCF, 392 DHF) is correct; the manuscript now uses only A.
    Still open: is B (913, 173) the set of mapped cases? Saul described it as the growth phase, but its counts run
    to week 52. Also open for A: source, case definition, and whether cases are dated by onset or by notification. (`materials_and_methods.tex`)
-2. ANSWERED 2026-12-31: N_H is the affected census areas only. Still open: census source and year, and whether series A
-   (reported for Hermosillo) counts cases from outside those areas; if it does, p and the attack rate are biased.
-   (`tableParameters.tex`)
+2. ANSWERED 2026-12-31 and 2027-01-01: N_H is the affected census areas, 2010 census, and series A does not count
+   cases from outside them. Refitted at N_H = 648,861; the orange box is gone.
 3. Any evidence on seroprevalence, past DENV-1 outbreaks, or the reporting rate? (`tableParameters.tex`)
    This matters most: it decides between depletion and falling transmission.
 4. Map: meaning of the symbols and shading; do cases have onset dates and AGEB codes?
@@ -95,8 +119,5 @@
 - Fits starred in the model-comparison table have not converged.
 
 ## After the answers
-- 1 or 2: update `temperature_model/data/weekly_cases.csv` or `N_HOST` in `model.py`, then rerun `fit.py`,
-  `plot.py` and `tables.py`. Numbers quoted in the text of `results.tex`, `discussion.tex` and
-  `frontmatter.tex` are typed by hand and must be updated too.
 - 3: replace the illustrative 3 % reporting and the prior on f.
 - 4: fit the neighbourhood network model sketched in `complex_network.tex`.
