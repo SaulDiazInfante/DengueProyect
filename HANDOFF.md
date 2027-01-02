@@ -1,4 +1,7 @@
-# Handoff, 2027-01-01 (third part)
+# Handoff, 2027-01-01
+
+Last session ended with everything committed and pushed (`3adc608`), the tree clean and no jobs running.
+To resume: read this file, then go to "Start here".
 
 ## State
 - The manuscript builds with `latexmk -pdf main.tex` (15 pages, no errors or undefined references).
@@ -70,9 +73,19 @@ What changed:
 - Recovery checks rerun: coverage 18-20/20 (one serotype) and 19-20/20 (two), as before.
 
 ## Start here
-1. Decide whether to replace the illustrative 3 % reporting with a value from the literature below. Needs a refit.
-2. The old 283,492 is unexplained. If it came from a source we have not seen (a patch population, an urban
-   locality, a different census product), say which, because it sets the scale of p and of the attack rate.
+Four orange boxes are left in the PDF: two in `materials_and_methods.tex` (the map symbols, and station
+temperatures / ovitraps / fumigation), one in `introduction.tex` (the literature-gap claim) and one in
+`tableParameters.tex` (serology for f and p). The first, second and fourth need Saul; the third is ours.
+
+1. **Ask Saul** (nothing else is blocked on him):
+   - Where did 283,492 come from? It is now replaced by 648,861, but if it was a patch population, an urban
+     locality or another census product, that is worth a sentence, since N_H sets the scale of p and the attack rate.
+   - Whether to replace the illustrative 3 % reporting with the ~8 % implied by the Morelos cohort below. A refit,
+     about 25 minutes for `repo` and `r` at 14 workers.
+   - The map symbols and shading, and any station temperatures, ovitrap counts or fumigation dates for autumn 2010.
+2. **Do without him:** the systematic literature search behind the gap claim in `introduction.tex`. This is the
+   last orange box that does not need an answer from Saul, and it is needed before submission.
+3. Also still ours: the starred (non-converged) fits in the model-comparison table, and the coauthor items below.
 
 ### Evidence found for f and p (2027-01-01, exhaustive search)
 - **No serosurvey exists for Hermosillo or Sonora.** Searched PubMed (3 queries), Consensus (100 papers), and the
@@ -96,13 +109,14 @@ What changed:
 - Against: Suaya et al. 2009, Am J Trop Med Hyg 80:846-855: illness 11.0 days hospitalized, 11.9 ambulatory.
 
 ## Questions for Saul (orange boxes in the PDF)
-1. ANSWERED 2026-12-30: series A (2,332 DCF, 392 DHF) is correct; the manuscript now uses only A.
-   Still open: is B (913, 173) the set of mapped cases? Saul described it as the growth phase, but its counts run
-   to week 52. Also open for A: source, case definition, and whether cases are dated by onset or by notification. (`materials_and_methods.tex`)
+1. ANSWERED and closed. Series A (2,332 DCF, 392 DHF) is correct and is the only one used. Its source, case
+   definition and onset dating were recovered from the nominal records (see above), and series B is an incomplete
+   extract of the later weeks. No orange box left.
 2. ANSWERED 2026-12-31 and 2027-01-01: N_H is the affected census areas, 2010 census, and series A does not count
    cases from outside them. Refitted at N_H = 648,861; the orange box is gone.
-3. Any evidence on seroprevalence, past DENV-1 outbreaks, or the reporting rate? (`tableParameters.tex`)
-   This matters most: it decides between depletion and falling transmission.
+3. STILL OPEN, and the one that matters most: it decides between depletion and falling transmission.
+   (`tableParameters.tex`) The exhaustive search below found no serosurvey for Hermosillo or Sonora, so this now
+   rests on what Saul knows of unpublished state data or of the share of secondary infections among the 2010 cases.
 4. Map: meaning of the symbols and shading; do cases have onset dates and AGEB codes?
    (`materials_and_methods.tex`)
 5. Station temperatures, ovitrap counts or fumigation dates for autumn 2010? (`materials_and_methods.tex`)
